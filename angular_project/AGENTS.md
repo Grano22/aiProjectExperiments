@@ -11,19 +11,23 @@
   * @ngrx/signals 20.0.1
 
 * Dev dependencies:
-    * jest 30.1.3
-    * jest-environment-jsdom 30.1.2
-    * jest-preset-angular 15.0.0
-    * ts-node 10.9.2
-    * Typescript 5.8.3
+  * jest 30.1.3
+  * jest-environment-jsdom 30.1.2
+  * jest-preset-angular 15.0.0
+  * ts-node 10.9.2
+  * Typescript 5.8.3
+
+
+## Dev env tips
+* If the file package.json exists, then read tech tack from it. If you're in the Linux context, to read this, you can use command `jq -r '("* Dependencies:", (.dependencies | to_entries | .[] | select(.key | startswith("@angular/") | not) | "  * \(.key) \(.value | gsub("^[\\^~]"; ""))"), (if .dependencies["@angular/core"] then "  * Angular \(.dependencies["@angular/core"] | gsub("^[\\^~]"; "")) (all @angular/* with appropriate versions)" else empty end), "", "* Dev dependencies:", (.devDependencies | to_entries | .[] | "  * \(.key) \(.value | gsub("^[\\^~]"; ""))"))' package.json`.
 
 ## Development practises
 * Don't use comments.
 * Don't use any console.log() or debugger.
-* Don't use any third-party library other than listed in the techstack. But if you see it super valuable, you can suggest it by showing insights about potential improvement by using it.
+* Don't use any third-party library other than listed in the tech tack. But if you see it super valuable, you can suggest it by showing insights about potential improvement by using it.
 
 ## Design practises
-* Elements should be optimized in each direction: performance, styles, accessibility, SEO, etc..
+* Elements should be optimized in each direction: performance, styles, accessibility, SEO, etc.
 
 ## Styling practises
 * Use tailwind classes when possible.
@@ -72,7 +76,7 @@
 
 ## Design practises
 * Use flat design with material design (color palette most recommended by Google as possible)
-* UI should be intuitive for humans a much as possible.
+* UI should be intuitive for humans as much as possible.
 * Accessibility First: Ensure full WCAG 2.2 compliance: clear contrast, semantic HTML, keyboard and screen reader support. Design for all users, not just averages.
 
 ## Testing instructions
